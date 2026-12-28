@@ -204,7 +204,57 @@ nav .navlinks li a.active::after {
         inset 0 0 90px rgba(255, 36, 72, 0.08);
 }
 
+.hero-network {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.58;
+    pointer-events: none;
+}
+
+.network-wires path {
+    fill: none;
+    stroke: url("#network-wire");
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+
+.network-traces path {
+    fill: none;
+    stroke: #ff2448;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 3 110;
+    filter: url("#network-glow");
+    animation: network-flow 11s linear infinite;
+}
+
+.network-traces path:nth-child(even) {
+    animation-duration: 15s;
+    animation-direction: reverse;
+}
+
+.network-nodes circle {
+    fill: #ff5570;
+    filter: url("#network-glow");
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: node-pulse 2.8s ease-in-out infinite;
+}
+
+.network-nodes circle:nth-child(3n) {
+    animation-delay: -1.4s;
+}
+
+.network-nodes circle:nth-child(3n + 1) {
+    animation-delay: -0.7s;
+}
+
 .hero-header > .wrapper {
+    position: relative;
+    z-index: 1;
     display: flex;
     min-height: min(850px, 100svh);
     flex-direction: column;
@@ -228,6 +278,7 @@ nav .navlinks li a.active::after {
     grid-row: 1;
     flex-direction: column;
     align-items: flex-start;
+    animation: hero-content-enter 850ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .hero-text h5 {
@@ -373,6 +424,7 @@ nav .navlinks li a.active::after {
     transform: translate3d(0, var(--portrait-parallax, 0px), 0);
     background: radial-gradient(ellipse at 50% 66%, rgba(255, 36, 72, 0.13), transparent 58%);
     transition: transform 180ms ease-out;
+    animation: hero-portrait-enter 1s 120ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .hero-pic::before {
@@ -403,6 +455,49 @@ nav .navlinks li a.active::after {
 
 .hero-pic:hover img {
     transform: scale(1.035);
+}
+
+@keyframes network-flow {
+    to {
+        stroke-dashoffset: -452px;
+    }
+}
+
+@keyframes node-pulse {
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: scale(0.75);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+@keyframes hero-content-enter {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-portrait-enter {
+    from {
+        opacity: 0;
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
 }
 
 .tech-ribbon {
@@ -1040,6 +1135,10 @@ footer i {
         top: 4%;
         right: -20%;
         width: 70vw;
+    }
+
+    .hero-network {
+        opacity: 0.38;
     }
 
     .sobre-copy {

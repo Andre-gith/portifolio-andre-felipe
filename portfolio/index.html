@@ -19,6 +19,47 @@
 
     <!-- ===== HERO ===== -->
     <div class="hero-header" id="inicio">
+        <svg class="hero-network" viewBox="0 0 1440 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+                <linearGradient id="network-wire" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#ff2448" stop-opacity="0.05"></stop>
+                    <stop offset="0.5" stop-color="#ff2448" stop-opacity="0.7"></stop>
+                    <stop offset="1" stop-color="#ffffff" stop-opacity="0.18"></stop>
+                </linearGradient>
+                <filter id="network-glow" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur>
+                    <feMerge>
+                        <feMergeNode in="blur"></feMergeNode>
+                        <feMergeNode in="SourceGraphic"></feMergeNode>
+                    </feMerge>
+                </filter>
+            </defs>
+            <g class="network-wires">
+                <path d="M-30 170 C95 55 162 106 198 220 S234 386 148 488 S94 679 -24 760"></path>
+                <path d="M206 -30 C266 88 340 153 435 122 S538 75 600 162 S620 260 702 286"></path>
+                <path d="M625 -40 C733 82 830 91 900 190 S861 344 953 402 S1110 389 1168 482"></path>
+                <path d="M945 820 C892 711 923 622 1040 562 S1214 537 1278 412 S1330 198 1480 152"></path>
+                <path d="M418 875 C505 744 608 745 688 642 S768 507 871 514"></path>
+            </g>
+            <g class="network-traces">
+                <path d="M-30 170 C95 55 162 106 198 220 S234 386 148 488 S94 679 -24 760"></path>
+                <path d="M206 -30 C266 88 340 153 435 122 S538 75 600 162 S620 260 702 286"></path>
+                <path d="M625 -40 C733 82 830 91 900 190 S861 344 953 402 S1110 389 1168 482"></path>
+                <path d="M945 820 C892 711 923 622 1040 562 S1214 537 1278 412 S1330 198 1480 152"></path>
+                <path d="M418 875 C505 744 608 745 688 642 S768 507 871 514"></path>
+            </g>
+            <g class="network-nodes">
+                <circle cx="198" cy="220" r="3"></circle>
+                <circle cx="148" cy="488" r="2.5"></circle>
+                <circle cx="435" cy="122" r="3"></circle>
+                <circle cx="600" cy="162" r="2.5"></circle>
+                <circle cx="900" cy="190" r="3"></circle>
+                <circle cx="953" cy="402" r="2.5"></circle>
+                <circle cx="1040" cy="562" r="3"></circle>
+                <circle cx="1278" cy="412" r="2.5"></circle>
+                <circle cx="688" cy="642" r="3"></circle>
+            </g>
+        </svg>
         <div class="wrapper">
             <header>
                 <div class="logo">
