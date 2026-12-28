@@ -53,3 +53,46 @@ function updateActiveNavigation() {
 
 window.addEventListener("scroll", updateActiveNavigation, { passive: true });
 window.addEventListener("load", updateActiveNavigation);
+
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hero = document.querySelector(".hero-header");
+
+if (hero && !prefersReducedMotion) {
+    let parallaxFrameRequested = false;
+
+    function updateHeroParallax() {
+        const progress = Math.max(-60, Math.min(60, -hero.getBoundingClientRect().top * 0.12));
+        hero.style.setProperty("--hero-parallax", progress + "px");
+        hero.style.setProperty("--portrait-parallax", progress * -0.2 + "px");
+        parallaxFrameRequested = false;
+    }
+
+    window.addEventListener("scroll", function () {
+        if (parallaxFrameRequested) return;
+        parallaxFrameRequested = true;
+        window.requestAnimationFrame(updateHeroParallax);
+    }, { passive: true });
+
+    updateHeroParallax();
+}
+
+if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const revealTargets = document.querySelectorAll(
+        ".section-header, .sobre-copy, .trajetoria-card, .competencia-card, .projeto-card, .contato-card"
+    );
+
+    if (revealTargets.length) {
+        document.documentElement.classList.add("motion-ready");
+        revealTargets.forEach((element) => element.setAttribute("data-reveal", ""));
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+        revealTargets.forEach((element) => revealObserver.observe(element));
+    }
+}
