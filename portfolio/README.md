@@ -7,7 +7,7 @@ Portfólio profissional de André Felipe, desenvolvedor Full Stack Júnior com �
 - Apresentação e perfil profissional
 - Sobre mim, trajetória e formação
 - Tecnologias e ferramentas
-- Projetos pessoais e acadêmicos, incluindo a Academia Big House
+- Projetos pessoais, acadêmicos e de clientes, incluindo a Academia Big House
 - Links para contato, GitHub e redes profissionais
 
 ## Tecnologias
